@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Calendar Admin</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Quicksand", sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #111;
+            width: 100%;
+            overflow: hidden;
+           background:gray;
+        }
+
+        .ring {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ring i {
+            position: absolute;
+            inset: 0;
+            border: 2px solid #fff;
+            transition: 0.5s;
+        }
+
+        .ring i:nth-child(1) {
+            border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+            animation: animate 6s linear infinite;
+        }
+
+        .ring i:nth-child(2) {
+            border-radius: 41% 44% 56% 59% / 38% 62% 63% 37%;
+            animation: animate 4s linear infinite;
+        }
+
+        .ring i:nth-child(3) {
+            border-radius: 41% 44% 56% 59% / 38% 62% 63% 37%;
+            animation: animate2 10s linear infinite;
+        }
+
+        .ring:hover i {
+            border: 6px solid var(--clr);
+            filter: drop-shadow(0 0 20px var(--clr));
+        }
+
+        @keyframes animate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes animate2 {
+            0% {
+                transform: rotate(360deg);
+            }
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        .login {
+            position: absolute;
+            width: 300px;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .login h2 {
+            font-size: 2em;
+            color: #fff;
+        }
+
+        .login .inputBx {
+            position: relative;
+            width: 100%;
+        }
+
+        .login .inputBx input {
+            position: relative;
+            width: 100%;
+            padding: 12px 20px;
+            background: transparent;
+            border: 2px solid #fff;
+            border-radius: 40px;
+            font-size: 1.2em;
+            color: #fff;
+            box-shadow: none;
+            outline: none;
+        }
+
+        .login .inputBx input[type="submit"] {
+            width: 100%;
+            background: #0078ff;
+            background: linear-gradient(45deg, #ff357a, #fff172);
+            border: none;
+            cursor: pointer;
+        }
+
+        .login .inputBx input::placeholder {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .login .links {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .login .links a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        #error {
+            color: red;
+            margin-top: 10px;
+        }
+
+        /* Global styles */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #800000;
+            color: white;
+        }
+
+        td.booked {
+            background-color: #FF6347;
+            color: white;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 5px;
+        }
+
+        .button-container button {
+            font-size: medium;
+            padding: 5px 10px;
+        }
+
+        /* Responsive design */
+        @media only screen and (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .button-container button {
+                margin-top: 5px;
+            }
+        }
+
+        @media only screen and (max-width: 480px) {
+            th, td {
+                padding: 5px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .button-container button {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ring">
+        <i style="--clr:#00ff0a;"></i>
+        <i style="--clr:#ff0057;"></i>
+        <i style="--clr:#fffd44;"></i>
+        <div class="login">
+            <h2>Login</h2>
+            <div class="inputBx">
+                <input type="text" id="username" placeholder="Username">
+            </div>
+            <div class="inputBx">
+                <input type="password" id="password" placeholder="Password">
+            </div>
+            <div class="inputBx">
+                <input type="submit" value="Sign in" onclick="signIn()">
+            </div>
+            <div id="error"></div>
+        </div>
+    </div>
+
+    <div class="container" id="admin-container" style="display: none;">
+        <h1>Booking Calendar Admin</h1>
+        <table id="admin-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Morning Slot</th>
+                    <th>Morning Name</th>
+                    <th>Morning Place</th>
+                    <th>Evening Slot</th>
+                    <th>Evening Name</th>
+                    <th>Evening Place</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Booking data will be added here dynamically -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function signIn() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const error = document.getElementById('error');
+
+            if (username === 'Prakash' && password === 'Devi1234@Prakash') {
+                document.querySelector('.ring').style.display = 'none';
+                document.getElementById('admin-container').style.display = 'block';
+                populateAdminTable();
+            } else {
+                error.textContent = 'Invalid username or password';
+            }
+        }
+
+        // Load bookings from localStorage
+        let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+
+        function populateAdminTable() {
+            // Sort bookings array by date in ascending order
+            bookings.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            const adminTableBody = document.querySelector('#admin-table tbody');
+            adminTableBody.innerHTML = '';
+            bookings.forEach(booking => {
+                if (!booking.date) return; // Skip invalid dates
+
+                const formattedDate = new Date(booking.date).toLocaleDateString('en-GB');
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td class="${booking.morning ? 'booked' : ''}">${booking.morning ? 'Booked' : ''}</td>
+                    <td class="${booking.morning ? 'booked' : ''}">${booking.morning ? booking.morning.name : ''}</td>
+                    <td class="${booking.morning ? 'booked' : ''}">${booking.morning ? booking.morning.place : ''}</td>
+                    <td class="${booking.evening ? 'booked' : ''}">${booking.evening ? 'Booked' : ''}</td>
+                    <td class="${booking.evening ? 'booked' : ''}">${booking.evening ? booking.evening.name : ''}</td>
+                    <td class="${booking.evening ? 'booked' : ''}">${booking.evening ? booking.evening.place : ''}</td>
+                    <td>
+                        <div class="button-container">
+                            <button onclick="editMorningBooking('${booking.date}')">Edit Morning</button>
+                            <button onclick="editEveningBooking('${booking.date}')">Edit Evening</button>
+                        </div>
+                        <div class="button-container">
+                            <button onclick="deleteMorningBooking('${booking.date}')">Delete Morning</button>
+                            <button onclick="deleteEveningBooking('${booking.date}')">Delete Evening</button>
+                        </div>
+                    </td>
+                `;
+                adminTableBody.appendChild(newRow);
+            });
+        }
+
+        function editMorningBooking(date) {
+            const bookingToEdit = bookings.find(booking => booking.date === date);
+            if (!bookingToEdit || !bookingToEdit.morning) {
+                alert('Morning booking not found!');
+                return;
+            }
+
+            const newMorningName = prompt('Enter new morning name:', bookingToEdit.morning.name || '');
+            if (newMorningName !== null) {
+                bookingToEdit.morning.name = newMorningName;
+            }
+
+            const newMorningPlace = prompt('Enter new morning place:', bookingToEdit.morning.place || '');
+            if (newMorningPlace !== null) {
+                bookingToEdit.morning.place = newMorningPlace;
+            }
+
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+            populateAdminTable();
+        }
+
+        function editEveningBooking(date) {
+            const bookingToEdit = bookings.find(booking => booking.date === date);
+            if (!bookingToEdit || !bookingToEdit.evening) {
+                alert('Evening booking not found!');
+                return;
+            }
+
+            const newEveningName = prompt('Enter new evening name:', bookingToEdit.evening.name || '');
+            if (newEveningName !== null) {
+                bookingToEdit.evening.name = newEveningName;
+            }
+
+            const newEveningPlace = prompt('Enter new evening place:', bookingToEdit.evening.place || '');
+            if (newEveningPlace !== null) {
+                bookingToEdit.evening.place = newEveningPlace;
+            }
+
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+            populateAdminTable();
+        }
+
+        function deleteMorningBooking(date) {
+            const bookingToEdit = bookings.find(booking => booking.date === date);
+            if (bookingToEdit && bookingToEdit.morning) {
+                delete bookingToEdit.morning;
+
+                // Check if both morning and evening are deleted
+                if (!bookingToEdit.evening) {
+                    const index = bookings.indexOf(bookingToEdit);
+                    bookings.splice(index, 1);
+                }
+
+                localStorage.setItem('bookings', JSON.stringify(bookings));
+                populateAdminTable();
+            } else {
+                alert('Morning booking not found!');
+            }
+        }
+
+        function deleteEveningBooking(date) {
+            const bookingToEdit = bookings.find(booking => booking.date === date);
+            if (bookingToEdit && bookingToEdit.evening) {
+                delete bookingToEdit.evening;
+
+                // Check if both morning and evening are deleted
+                if (!bookingToEdit.morning) {
+                    const index = bookings.indexOf(bookingToEdit);
+                    bookings.splice(index, 1);
+                }
+
+                localStorage.setItem('bookings', JSON.stringify(bookings));
+                populateAdminTable();
+            } else {
+                alert('Evening booking not found!');
+            }
+        }
+
+        // Initialize admin table on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            populateAdminTable();
+        });
+    </script>
+</body>
+</html>
